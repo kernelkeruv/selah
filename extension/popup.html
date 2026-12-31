@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Selah</title>
+    <link rel="stylesheet" href="common.css" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="mast">
+      <img src="media/selah.svg" width="43" height="43" alt="" />
+      <div class="brand">
+        <h1>Selah</h1>
+        <span>Screen reader</span>
+      </div>
+    </header>
+    <nav class="views" aria-label="Reader controls">
+      <button id="listenTab" aria-pressed="true" aria-controls="listenPanel" data-icon="audio">Read</button>
+      <button id="pageTab" aria-pressed="false" aria-controls="pagePanel" data-icon="page">Page</button>
+      <button id="playerTab" aria-pressed="false" aria-controls="playerPanel" data-icon="settings">
+        Player
+      </button>
+    </nav>
+    <main>
+      <div id="listenPanel">
+        <div class="voiceLine">
+          <div class="voiceBox">
+            <label for="voice" class="eyebrow">Reading voice</label>
+            <select id="voice" aria-label="Reading voice">
+              <option value="study">Study voice</option>
+            </select>
+          </div>
+          <button id="studio" class="outline" data-icon="mic" title="Selah voice studio and settings">
+            Voice studio
+          </button>
+        </div>
+        <section id="idle" aria-label="Read aloud">
+          <div class="primary">
+            <button id="read" data-icon="play" class="solid" disabled>Read page</button>
+            <button id="pick" class="outline" data-icon="pointer" disabled>Pick a word</button>
+          </div>
+          <button id="latest" class="latest" data-icon="reply" hidden>Read latest reply</button>
+        </section>
+        <section id="active" hidden aria-label="Player">
+          <div class="now"><strong id="now"></strong><small id="position"></small></div>
+          <div class="bar"><span id="progress"></span></div>
+          <div class="transport">
+            <button id="previous" class="square" title="Previous phrase" data-icon="previous"></button>
+            <button id="pause" class="solid" data-icon="pause">Pause</button>
+            <button id="next" class="square" title="Next phrase" data-icon="next"></button>
+            <button id="stop" class="outline" data-icon="stop">Stop</button>
+          </div>
+        </section>
+        <div class="controls">
+          <div class="row speed">
+            <label for="rate" data-icon="speed">Speed</label>
+            <input id="rate" type="range" min="0.5" max="2.5" step=".05" value="1" />
+            <button class="speedValue" id="reset" title="Reset speed">
+              <output for="rate" id="speed">1×</output>
+            </button>
+          </div>
+          <div class="row paletteRow">
+            <span id="sample">Spoken word</span>
+            <div id="palette" class="palette" role="group" aria-label="Spoken word colour"></div>
+          </div>
+          <label class="row"
+            ><span data-icon="follow">Follow the words</span
+            ><input type="checkbox" id="follow" class="switch"
+          /></label>
+        </div>
+        <section class="site">
+          <div class="siteTitle">
+            <h2 class="eyebrow">On this site</h2>
+            <span id="site"></span>
+          </div>
+          <label class="row"
+            ><span data-icon="audio">Speak focus and alerts</span
+            ><input type="checkbox" id="screen" class="switch" disabled
+          /></label>
+          <label class="row"
+            ><span data-icon="pointer">Click a word to read</span
+            ><input type="checkbox" id="click" class="switch" disabled
+          /></label>
+          <label class="row"
+            ><span data-icon="page">Read on page load</span
+            ><input type="checkbox" id="pages" class="switch" disabled
+          /></label>
+          <label class="row"
+            ><span data-icon="reply">Speak new AI replies</span
+            ><input type="checkbox" id="replies" class="switch" disabled
+          /></label>
+        </section>
+      </div>
+      <section id="pagePanel" class="tune" hidden aria-label="Page reading options">
+        <h2>What to read</h2>
+        <div class="readingMode">
+          <select id="scope" aria-label="Reading area">
+            <option value="main">Main text</option>
+            <option value="full">Full page</option>
+            <option value="headings">Headings only</option>
+          </select>
+          <button class="solid" id="fromPage" data-icon="play">Read</button>
+        </div>
+        <div class="summary">
+          <div aria-live="polite">
+            <strong id="stats">Looking for text…</strong>
+            <p id="excerpt"></p>
+          </div>
+          <button id="review" class="outline" disabled>Review</button>
+        </div>
+        <div class="switches">
+          <label>Headings<input id="headings" type="checkbox" class="switch" /></label>
+          <label>Lists<input id="lists" type="checkbox" class="switch" /></label>
+          <label>Tables<input id="tables" type="checkbox" class="switch" /></label>
+          <label>Link text<input id="links" type="checkbox" class="switch" /></label>
+          <label>Figures<input id="figures" type="checkbox" class="switch" /></label>
+          <label>Code<input id="code" type="checkbox" class="switch" /></label>
+        </div>
+        <label class="row"
+          >Skip ads and related links<input id="skipClutter" type="checkbox" class="switch"
+        /></label>
+        <label class="row slider"
+          >Paragraph pause <input id="paragraphPause" min="0" max="2000" step="20" type="range" /><output
+            id="delay"
+            for="paragraphPause"
+          ></output
+        ></label>
+        <button id="paragraph" class="outline wide" data-icon="pointer">Pick one paragraph</button>
+        <p class="fine">
+          Page choices apply to the next reading. A selection takes priority when using Read aloud.
+        </p>
+      </section>
+      <section id="reviewPanel" class="tune" hidden aria-label="Review paragraphs">
+        <div class="reviewHeader">
+          <button id="backToPage" data-icon="left">Page</button>
+          <h2>Review text</h2>
+          <button id="restoreAll">Include all</button>
+        </div>
+        <p class="fine">
+          Uncheck a block to skip it on this page. Select its text to start there. Reload the page to clear
+          changes.
+        </p>
+        <div id="parts" role="group" aria-label="Blocks in reading order"></div>
+        <div id="range">
+          <button id="earlier" aria-label="Earlier blocks" data-icon="left"></button>
+          <small id="blockRange" role="status"></small>
+          <button id="later" aria-label="More blocks" data-icon="arrow"></button>
+        </div>
+        <button id="readChecked" data-icon="play" class="wide solid" disabled>Read checked text</button>
+      </section>
+      <section id="playerPanel" class="tune" hidden aria-label="Floating player">
+        <h2>Floating player</h2>
+        <div class="modes" role="group" aria-label="Player size">
+          <button data-mode="compact" data-icon="speed">Mini</button>
+          <button data-mode="bar" data-icon="waves">Standard</button>
+          <button data-mode="reader" data-icon="book">Reading view</button>
+          <button data-mode="hidden" data-icon="hide">Hide</button>
+        </div>
+        <p id="playerHint" class="fine" role="status"></p>
+        <label class="row slider"
+          >Width<input type="range" id="playerWidth" min="320" max="1080" step="10" /><output
+            for="playerWidth"
+            id="widthValue"
+          ></output
+        ></label>
+        <label class="row slider"
+          >Text size<input type="range" id="textSize" min="13" max="36" /><output
+            for="textSize"
+            id="fontValue"
+          ></output
+        ></label>
+        <label class="row slider"
+          >Opacity<input type="range" id="opacity" min="45" max="100" step="5" /><output
+            for="opacity"
+            id="alphaValue"
+          ></output
+        ></label>
+        <div class="styleChoices">
+          <label
+            >Typeface<select id="font">
+              <option value="serif">Serif</option>
+              <option value="sans">Sans serif</option>
+              <option value="mono">Monospace</option>
+            </select></label
+          >
+          <label
+            >Position<select id="placement">
+              <option value="bottom">Bottom</option>
+              <option value="top">Top</option>
+            </select></label
+          >
+        </div>
+        <label class="row"
+          >Tint the current paragraph<input id="shade" type="checkbox" class="switch"
+        /></label>
+        <label class="row"
+          >Show captions in standard mode<input id="captions" type="checkbox" class="switch"
+        /></label>
+        <button id="resetPlayer" class="outline wide" data-icon="undo">Reset player</button>
+      </section>
+      <div id="note" role="status" hidden></div>
+    </main>
+    <footer>
+      <button
+        id="browse"
+        data-icon="book"
+        title="Use H for headings, K for links, and Escape to exit"
+        disabled
+      >
+        Browse</button
+      ><button id="settings" data-icon="settings">Settings</button
+      ><span
+        ><span data-shortcut="read"><kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>V</kbd></span> Read aloud</span
+      >
+    </footer>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Get started with Selah</title>
+    <link rel="icon" href="extension/media/selah.svg" />
+    <link rel="stylesheet" href="docs/start.css" />
+    <script defer src="extension/setup.js"></script>
+    <script defer src="docs/start.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div class="brand"><img src="extension/media/selah.svg" width="54" height="54" alt="" />Selah</div>
+        <nav aria-label="Getting started">
+          <a href="#install">Install</a><a href="#pages">Web pages</a><a href="#tty">Terminal</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <div class="intro">
+        <div class="wrap">
+          <span class="kicker">Open-source screen reader</span>
+          <h1>Follow each <mark>spoken</mark> word.</h1>
+          <p>
+            Read a page, listen to a new reply, or follow keyboard focus. Selah runs locally in your browser
+            and Linux terminal.
+          </p>
+        </div>
+      </div>
+      <div class="wrap">
+        <section id="install">
+          <div class="heading">
+            <h2>Set up Selah</h2>
+            <label
+              >Browser
+              <select id="installBrowser"></select
+            ></label>
+          </div>
+          <p class="muted">
+            If you already installed the companion for this browser, go straight to
+            <a href="#load">step 2</a>.
+          </p>
+          <ol class="steps">
+            <li>
+              <h3>Install the Linux voice companion and terminal command</h3>
+              <p>
+                Extract the whole project and keep it in one place. Open a terminal and paste the command
+                below. Run as your usual user.
+              </p>
+              <div class="line">
+                <code id="installCommand"></code><button id="copyInstaller">Copy command</button>
+              </div>
+              <details>
+                <summary>Dependencies and verification</summary>
+                <p>
+                  Use Linux, Python 3.11 or later, eSpeak NG and libmpv. On Fedora, install any missing
+                  packages with
+                </p>
+                <div class="line">
+                  <code>sudo dnf install python3 espeak-ng mpv-libs python3-gobject at-spi2-core</code>
+                </div>
+                <p>This check verifies the installed code and generates a short phrase silently.</p>
+                <div class="line">
+                  <code id="checkCommand"></code><button data-copy="checkCommand">Copy check</button>
+                </div>
+                <p>
+                  If the shell cannot find Selah, run <code>~/.local/bin/selah --demo</code>. Add
+                  <code>~/.local/bin</code> to your PATH for the shorter command.
+                </p>
+                <p>
+                  With a local device voice you can also try the extension on its own. Word timing depends on
+                  the voice.
+                </p>
+              </details>
+            </li>
+            <li id="load">
+              <h3>Load the extension in <span data-browser-name>your browser</span></h3>
+              <p>Paste this address into the browser’s address bar and press Enter.</p>
+              <div class="line">
+                <code id="url">chrome://extensions</code><button data-copy="url">Copy address</button>
+              </div>
+              <p>
+                Turn on <strong>Developer mode</strong> and choose <strong>Load unpacked</strong>. Select the
+                folder below. On Linux, press <kbd>Ctrl</kbd> + <kbd>L</kbd> in the folder picker to paste a
+                path.
+              </p>
+              <div class="line accent">
+                <code id="folder">extension</code><button data-copy="folder">Copy folder</button>
+              </div>
+              <p>
+                Pin the book icon in the Extensions menu. Open a regular web page and choose
+                <strong>Read page</strong>. If you already loaded this folder, use the extension’s reload
+                button and refresh the page.
+              </p>
+            </li>
+          </ol>
+        </section>
+        <section id="pages">
+          <h2>Choose what you hear</h2>
+          <p>
+            Open Selah in the toolbar. Choose <strong>Page</strong> to check the reading order, then
+            <strong>Player</strong> to adjust the floating controls. Try a view below.
+          </p>
+          <div class="examples">
+            <div class="choices" role="group" aria-label="Preview a toolbar view">
+              <button data-shot="page" aria-pressed="true">
+                <strong>Page</strong>Read the main text, full page or headings. Include lists, code, tables
+                and links as needed. Adjust the pause between paragraphs.
+              </button>
+              <button data-shot="review" aria-pressed="false">
+                <strong>Review</strong>Uncheck anything you want to skip. Click a paragraph to start there, or
+                use Pick one paragraph to hear just that passage.
+              </button>
+              <button data-shot="player" aria-pressed="false">
+                <strong>Player</strong>Use Mini, Standard or Reading view. Drag the right edge to resize.
+                Choose Hide to keep audio and colour without covering the page.
+              </button>
+            </div>
+            <img
+              id="toolbar"
+              src="docs/screens/page.png"
+              width="396"
+              height="578"
+              alt="Page tab with reading scope, paragraph controls and a Review button"
+            />
+          </div>
+          <h3>Use the keyboard</h3>
+          <dl class="keys">
+            <dt>Alt + Shift + V</dt>
+            <dd>Read the selection or page</dd>
+            <dt>Alt + Shift + S</dt>
+            <dd>Pause or resume</dd>
+            <dt>Alt + Shift + Q</dt>
+            <dd>Stop</dd>
+            <dt>Alt + Shift + Z</dt>
+            <dd>Hide or restore the player on the reading page</dd>
+            <dt>[ &nbsp; and &nbsp; ]</dt>
+            <dd>Previous and next paragraph</dd>
+            <dt>Alt + Shift + F</dt>
+            <dd>Announce the current control</dd>
+          </dl>
+          <details>
+            <summary>Browse headings and controls</summary>
+            <p>
+              Choose <strong>Browse</strong>. Use <kbd>H</kbd> for headings, <kbd>K</kbd> for links,
+              <kbd>B</kbd> for buttons, <kbd>F</kbd> for fields, <kbd>P</kbd> for paragraphs, <kbd>G</kbd> for
+              graphics, <kbd>R</kbd> for regions and <kbd>T</kbd> for tables. Hold Shift to reverse. Escape
+              exits. Tab out of a text field before using these keys.
+            </p>
+          </details>
+          <details>
+            <summary>Hear new AI replies</summary>
+            <p>
+              On a chat site, turn on <strong>Speak new AI replies</strong> and allow access. New assistant
+              text can play as complete sentences arrive. To hear an earlier answer, choose
+              <strong>Read latest reply</strong> or select the words. Automatic reading starts off. Only
+              enable it where you want it.
+            </p>
+          </details>
+          <details>
+            <summary>Use a personal voice</summary>
+            <p>
+              Selah prefers your installed Study voice. It can also use a local English narrator, eSpeak NG or
+              a device voice. In <strong>Voice studio</strong> you can save recordings of your own voice,
+              train locally, then choose <strong>Use my voice</strong>. Add more takes over time and retrain
+              when ready. The study voice stays separate.
+            </p>
+            <p>
+              For a new installation, the optional training setup in
+              <a href="README.md">README.md</a> downloads several GB. Reading needs no microphone. Playback
+              and web pages never become training examples.
+            </p>
+          </details>
+        </section>
+        <section id="tty">
+          <h2>Listen in a terminal</h2>
+          <div class="line">
+            <code id="demo">selah --demo</code><button data-copy="demo">Copy demo</button>
+          </div>
+          <dl class="keys">
+            <dt>selah</dt>
+            <dd>Type or paste text, then press Enter. Type /help for commands.</dd>
+            <dt>selah --screen</dt>
+            <dd>Hear focus changes in applications that expose Linux accessibility information.</dd>
+            <dt>selah --selection</dt>
+            <dd>Read the Linux primary selection once.</dd>
+            <dt>selah notes.md</dt>
+            <dd>Open a text document.</dd>
+            <dt>selah --studio</dt>
+            <dd>Manage the terminal’s separate voice profile.</dd>
+            <dt>selah --where</dt>
+            <dd>Find the extension, installer and this guide.</dd>
+          </dl>
+          <p>
+            Use Space to pause, arrows to move by word, <kbd>+</kbd> and <kbd>−</kbd> for speed and
+            <kbd>Q</kbd> to stop. See <a href="README.md">the full manual</a> for supported files, setup,
+            permissions and limitations.
+          </p>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <div class="wrap">
+        Selah &nbsp; · &nbsp; Free software under <a href="LICENSE">GPLv3</a> &nbsp; · &nbsp; Offline setup
+        guide
+      </div>
+    </footer>
+  </body>
+</html>

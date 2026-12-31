@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Selah · Voice studio</title>
+    <link rel="icon" href="media/selah.svg" />
+    <link rel="stylesheet" href="common.css" />
+    <link rel="stylesheet" href="studio.css" />
+    <script src="setup.js" defer></script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap topRow">
+        <a class="identity" href="#studio"
+          ><img src="media/selah.svg" width="42" height="42" alt="" />
+          <div class="brand">
+            <div class="name">Selah</div>
+            <span>Screen reader</span>
+          </div>
+        </a>
+        <nav aria-label="Reader">
+          <a href="#studio" data-icon="mic" aria-current="page">Voice studio</a>
+          <a href="#settings" data-icon="settings">Settings</a>
+          <a href="#guide" data-icon="book">Guide</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <div id="alert" class="notice" role="alert" hidden></div>
+      <section id="studio" class="panel">
+        <div class="hero mast">
+          <div>
+            <span class="eyebrow">Selah</span>
+            <h1>Voice studio</h1>
+            <p>Choose a local voice or teach Selah how you sound.</p>
+          </div>
+        </div>
+        <div id="missing" class="notice" hidden>
+          <b>The local voice companion is offline.</b>
+          <p>Choose the browser where you use Selah. Each browser needs its own registration.</p>
+          <label for="installBrowser">Browser</label>
+          <select id="installBrowser"></select>
+          <p>If the project is in <code>~/dev/selah</code>, run this command from any terminal folder.</p>
+          <code id="installCommand"></code>
+          <div class="buttons">
+            <button id="copyInstaller" type="button" class="outline">Copy command</button>
+            <button id="retryCompanion" type="button" class="solid">Check again</button>
+            <span id="connectionResult" role="status"></span>
+          </div>
+          <p>
+            Saved the project elsewhere? Open <b>START-HERE.html</b> in the extracted project for the exact
+            command. <a href="#guide">Setup help</a>
+          </p>
+        </div>
+        <div class="columns">
+          <div class="stack">
+            <section class="card recordCard">
+              <div class="sectionTitle">
+                <h2>Record your voice</h2>
+                <span class="tag" data-icon="shield">Local only</span>
+              </div>
+              <p class="lead">
+                Read in a quiet room at your usual pace. Listen back before saving each take.
+              </p>
+              <div class="modes">
+                <button id="guideMode" aria-pressed="true">Guided lines</button>
+                <button id="freeMode" aria-pressed="false">My own words</button>
+              </div>
+              <div id="guided">
+                <div class="lineBox">
+                  <div class="row">
+                    <span class="eyebrow" id="lineCount"></span>
+                    <div class="pair">
+                      <button class="square" id="prevLine" data-icon="left" title="Previous line"></button>
+                      <button class="square" id="nextLine" data-icon="arrow" title="Next line"></button>
+                    </div>
+                  </div>
+                  <p id="line" aria-live="polite"></p>
+                </div>
+              </div>
+              <div id="free" hidden>
+                <label class="field" for="script">Exact words in this take</label>
+                <textarea
+                  id="script"
+                  rows="3"
+                  autocomplete="off"
+                  spellcheck="false"
+                  maxlength="180"
+                  placeholder="Enter one short sentence in English."
+                ></textarea>
+                <p class="small">
+                  Use 4 to 26 words. Spell out numbers. Keep each recording under 16 seconds.
+                </p>
+              </div>
+              <label class="consent"
+                ><input id="consent" type="checkbox" />I’m using my own voice and want to save these takes on
+                this computer for training.</label
+              >
+              <div id="recordingControls">
+                <div class="buttons">
+                  <button id="record" class="solid" data-icon="circle" disabled>Start recording</button>
+                  <button id="import" class="outline" data-icon="upload" disabled>Import clip</button>
+                  <input id="upload" type="file" accept="audio/*,.wav,.mp3,.webm,.m4a,.flac,.ogg" hidden />
+                  <span class="time" id="duration">0:00 / 0:16</span>
+                </div>
+                <div id="level" hidden>
+                  <canvas id="meter" width="1152" height="92" aria-label="Microphone level"></canvas>
+                </div>
+              </div>
+              <div id="review" hidden>
+                <audio id="take" controls preload="auto" aria-label="Your unsaved take"></audio>
+                <div class="buttons">
+                  <button class="solid" id="save" data-icon="check">Save take</button>
+                  <button class="outline" id="discard" data-icon="undo">Discard</button>
+                </div>
+              </div>
+              <p id="recordHint" class="small" role="status">
+                The microphone turns on only when you start recording.
+              </p>
+            </section>
+            <details class="card library" id="library">
+              <summary>Saved recordings <span class="count" id="libraryCount">0</span></summary>
+              <p class="lead">
+                Removed takes stay out of future training. To remove their influence from all versions, erase
+                the personal profile.
+              </p>
+              <ol id="takes"></ol>
+            </details>
+          </div>
+          <aside class="stack">
+            <section class="card voiceCard">
+              <div class="sectionTitle">
+                <h2>Reading voice</h2>
+                <i id="online"></i>
+              </div>
+              <label class="field" for="voice">Use across web pages</label>
+              <select id="voice" disabled>
+                <option value="study">Study voice</option>
+              </select>
+              <div id="deviceBox" hidden>
+                <label class="field" for="device">On-device voice</label>
+                <select id="device"></select>
+              </div>
+              <p id="voiceHint" class="small"></p>
+              <button id="preview" class="outline" data-icon="audio" disabled>Preview voice</button>
+              <div class="preview" id="sampleText" hidden></div>
+            </section>
+            <section class="card trainCard">
+              <div class="sectionTitle"><h2>Personal voice</h2></div>
+              <div class="score">
+                <strong id="clipCount">0</strong><span id="clipGoal">of 8 lines</span
+                ><span id="seconds">0 seconds</span>
+              </div>
+              <div class="bar"><span id="bar"></span></div>
+              <p class="lead" id="goal">
+                Start with eight different lines and at least 25 seconds of speech. Add more takes over time.
+              </p>
+              <div id="job" role="status" hidden>
+                <div class="row"><b id="phase"></b><span id="step"></span></div>
+                <progress id="jobBar" aria-label="Training progress"></progress>
+                <p class="small" id="jobNote"></p>
+              </div>
+              <button class="solid" id="train" data-icon="waves" disabled>Train my voice</button>
+              <button class="outline" id="cancel" hidden>Cancel training</button>
+              <div id="personalActions" hidden>
+                <button id="testVoice" class="outline" data-icon="play">Preview my voice</button>
+                <button id="useVoice" data-icon="check">Use my voice</button>
+                <button id="restore" data-icon="undo" hidden>Restore previous version</button>
+              </div>
+              <p id="trainingHint" class="small">
+                Training uses the saved takes and a separate base model. The study voice stays intact.
+              </p>
+            </section>
+            <button id="erase" class="danger" data-icon="delete" hidden>Erase my voice and recordings</button>
+          </aside>
+        </div>
+      </section>
+
+      <section id="settings" class="panel narrow" hidden>
+        <div class="title">
+          <span class="eyebrow">Selah</span>
+          <h1>Reading settings</h1>
+        </div>
+        <section class="card">
+          <h2>Playback</h2>
+          <div class="row setting">
+            <label for="rate">Speed</label><input type="range" id="rate" min=".5" max="2.5" step=".05" />
+            <button id="reset" title="Reset speed"><output for="rate" id="speed">1×</output></button>
+          </div>
+          <div class="row setting">
+            <label for="volume">Volume</label><input type="range" id="volume" min="0" max="1" step=".01" />
+            <output for="volume" id="levelText"></output>
+          </div>
+          <div class="row setting colours">
+            <span id="sample">Spoken word</span>
+            <div class="palette" id="palette" role="group" aria-label="Spoken word colour"></div>
+          </div>
+          <label class="row setting"
+            >Keep the spoken word in view<input class="switch" type="checkbox" id="follow"
+          /></label>
+          <label class="row setting"
+            >Show clickable captions in the player<input class="switch" type="checkbox" id="captions"
+          /></label>
+          <label class="row setting"
+            >Skip code in pages and replies<input class="switch" type="checkbox" id="skipCode"
+          /></label>
+        </section>
+        <section class="card">
+          <h2>All websites</h2>
+          <p class="lead">
+            By default, each site is quiet. These switches request access to all HTTP and HTTPS pages. Use the
+            toolbar for just one site.
+          </p>
+          <label class="row setting"
+            >Speak focus and live alerts<input class="switch" type="checkbox" id="screen" /></label
+          ><label class="row setting"
+            >Click a word to read<input class="switch" type="checkbox" id="click"
+          /></label>
+          <label class="row setting"
+            >Read on page load<input class="switch" type="checkbox" id="pages"
+          /></label>
+          <label class="row setting"
+            >Speak new AI replies<input class="switch" type="checkbox" id="replies"
+          /></label>
+          <p class="small">
+            Reload open pages after enabling a new site. Reply mode takes priority on recognized chats.
+            Automatic reading starts in the active tab.
+          </p>
+        </section>
+        <section class="card">
+          <h2>Individual sites</h2>
+          <p class="lead">
+            A site setting overrides the matching switch above. Remove a site to use the defaults again.
+          </p>
+          <ul id="siteList"></ul>
+          <details class="advanced">
+            <summary>Set up a different chat site</summary>
+            <p class="small">
+              Use the CSS selector of the element that contains one assistant reply. Leave the selector empty
+              to use built-in detection.
+            </p>
+            <label for="customURL" class="field">Website address</label>
+            <input type="url" id="customURL" placeholder="https://chat.example.org" />
+            <label for="selector" class="field">Assistant reply selector</label>
+            <input
+              id="selector"
+              type="text"
+              maxlength="300"
+              placeholder='[data-role="assistant"]'
+              spellcheck="false"
+            />
+            <button class="outline" data-icon="plus" id="addSite">Enable replies here</button>
+          </details>
+        </section>
+        <p id="saveStatus" role="status"></p>
+      </section>
+
+      <section id="guide" class="panel narrow" hidden>
+        <div class="title">
+          <span class="eyebrow">Selah</span>
+          <h1>Reader guide</h1>
+        </div>
+        <section class="card prose">
+          <h2>Start listening</h2>
+          <p>
+            Pin Selah in Chrome’s Extensions menu. Open a website and choose <b>Read page</b>. Select a
+            passage first to hear just those words, or choose <b>Pick a word</b> and click where you want to
+            begin. You can also right-click a selection.
+          </p>
+          <p>
+            Click an ordinary word or caption to seek while reading. Use the arrow on the player to move it to
+            the other edge of the page. Links, controls and editable text keep their normal actions.
+          </p>
+          <div class="keys">
+            <span data-shortcut="read"><kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>V</kbd></span> Read the selection
+            or page <span data-shortcut="pause"><kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>S</kbd></span> Pause or
+            resume <span data-shortcut="stop"><kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>Q</kbd></span> Stop reading
+          </div>
+          <p>
+            Space pauses or resumes playback and Escape stops it when the page has focus. If shortcuts
+            conflict, edit them at <code>chrome://extensions/shortcuts</code>.
+          </p>
+          <h2>Choose paragraphs and layout</h2>
+          <p>
+            Open <b>Page</b> in the toolbar to preview the text, hear only headings, include page navigation,
+            skip lists, link text, figures, tables or code, or pick one paragraph. Use the bracket keys
+            <kbd>[</kbd> and <kbd>]</kbd> to move between paragraphs during playback. The pause setting adds
+            space between blocks.
+          </p>
+          <p>
+            In <b>Page → Review</b>, uncheck any passages to leave out, or click a passage to start there.
+            This changes the next page reading. Reloading clears the list.
+          </p>
+          <p>
+            Choose <b>Player</b> for a mini strip, standard captions, a reflowed reading view or hidden
+            playback. Drag the right edge to resize. You can change the font, opacity and position without
+            interrupting speech. Press <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>Z</kbd> on the page to hide or
+            show the player. The toolbar can always bring it back.
+          </p>
+          <h2>Explore the screen</h2>
+          <p>
+            Turn on <b>Speak focus and alerts</b> to hear the name, role and state of controls as you Tab.
+            Selah skips typed values and editable text. Press
+            <span data-shortcut="focus">Alt Shift F</span> to repeat the current control without turning on
+            automatic narration.
+          </p>
+          <p>
+            Choose <b>Browse</b> in the toolbar, or use Alt Shift M while focus speech is on. Press H for
+            headings, K for links, B for buttons, F for fields, P for paragraphs, R for regions, G for
+            graphics or T for tables. Hold Shift to go back. Period repeats the current item. Question mark
+            reads the keys. Escape exits. Inside a field, Tab out to use single-letter shortcuts.
+          </p>
+          <h2>Listen for new replies</h2>
+          <p>
+            On a chat page, turn on <b>Speak new AI replies</b> and allow access. New answers start after a
+            complete sentence or a short pause. You can also choose <b>Read latest reply</b> for an existing
+            answer.
+          </p>
+          <p>
+            The reader watches elements marked as assistant messages. It cannot see private APIs or hidden
+            replies. If a site changes its layout, set a specific selector under
+            <a href="#settings">Individual sites</a> or select the answer manually.
+          </p>
+          <h2>Train a voice over time</h2>
+          <p>
+            Selah prefers an installed study voice, then a local English narrator, eSpeak NG or a local
+            browser voice. For optional training, run <code>bash scripts/voice-tools.sh --cpu</code> from the
+            full Selah folder on Linux, or use <code>--cuda</code> for a compatible GPU. This downloads
+            several GB. Click <b>Check again</b> or reopen this tab, then use
+            <a href="#studio">Voice studio</a> to record at least eight distinct English lines totalling 25
+            seconds. You can import short recordings of your own voice with the exact words. Acceptable clips
+            last 1.5 to 16 seconds.
+          </p>
+          <p>
+            Press <b>Train my voice</b>. Training runs locally and can use the GPU. A short set is a starting
+            point. More clean, varied recordings often help. Review the preview, then choose
+            <b>Use my voice</b>. Each update uses the full saved set. The previous version remains available
+            for rollback.
+          </p>
+          <p>
+            Local speech recognition checks the takes against their text and tests new narration for clarity.
+            Those checks cannot judge how closely the synthesized voice sounds like you. No page, chat reply
+            or playback becomes training data.
+          </p>
+          <h2>Local setup and privacy</h2>
+          <p>
+            The Linux companion can read with free local eSpeak NG or optional neural voices. For the standard
+            project location, verify <b data-browser-name>your browser</b> from any terminal folder with
+            <code id="checkCommand"></code>. If your project is elsewhere, open <b>START-HERE.html</b> in its
+            folder for the correct path. After installing, return to Voice studio and click
+            <b>Check again</b>. Local device voices can also work with approximate word timing.
+          </p>
+          <p>
+            The extension stores settings and site choices locally. The companion keeps accepted recordings,
+            transcripts and trained personal voices in an account-private folder under
+            <code>~/.local/share/selah/profiles/</code>. Anyone with access to that system account may be able
+            to read them. Use <b>Erase my voice and recordings</b> before removing the extension to delete the
+            current profile. Uninstalling Chrome extensions does not erase companion files.
+          </p>
+          <p>
+            Chrome restricts extensions on internal pages and the Web Store. Protected documents, browser PDF
+            views, closed components, inaccessible frames and text drawn into images may be unavailable. Local
+            files also require Chrome’s file access switch. Very long pages can be read in sections.
+          </p>
+        </section>
+      </section>
+    </main>
+    <footer class="wrap footer">
+      <span data-icon="shield">Audio stays on this computer</span
+      ><span>Selah · <span id="version"></span></span>
+    </footer>
+    <dialog id="confirm">
+      <h2 id="confirmTitle"></h2>
+      <p id="confirmText"></p>
+      <form method="dialog" class="buttons">
+        <button value="no" class="outline" autofocus>Cancel</button>
+        <button value="yes" id="confirmAction" class="solid">Confirm</button>
+      </form>
+    </dialog>
+    <script type="module" src="studio.js"></script>
+  </body>
+</html>

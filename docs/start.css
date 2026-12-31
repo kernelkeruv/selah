@@ -1,0 +1,361 @@
+:root {
+  color-scheme: light;
+  --indigo: #232348;
+  --purple: #5140a6;
+  --line: #dfddeb;
+  --light: #f2f0ff;
+  --type: "Noto Serif", Georgia, serif;
+  font:
+    16px/1.6 system-ui,
+    sans-serif;
+  color: var(--indigo);
+  background: #faf9fe;
+  scroll-padding-top: 1rem;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+p,
+ol,
+dl {
+  margin: 0;
+}
+.wrap {
+  max-width: 970px;
+  padding-inline: clamp(20px, 4vw, 48px);
+  margin-inline: auto;
+}
+header,
+.intro {
+  background: var(--indigo);
+  color: white;
+}
+header .wrap,
+.brand,
+nav,
+.heading,
+.line,
+.examples {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+header .wrap,
+.heading,
+.line,
+.examples {
+  justify-content: space-between;
+}
+header .wrap {
+  padding-block: 20px;
+  border-bottom: 1px solid #ffffff26;
+}
+.brand {
+  font: 600 31px/1 var(--type);
+  letter-spacing: -0.04em;
+  gap: 10px;
+}
+.brand img {
+  border-radius: 14px;
+  border: 1px solid #fff5;
+}
+nav a {
+  font-size: 14px;
+  font-weight: 560;
+  color: #dad4ff;
+  text-decoration: none;
+}
+.intro .wrap {
+  padding-block: 40px 48px;
+  background: url("../extension/media/sky.svg") right 30px center / 26% auto no-repeat;
+}
+.kicker {
+  font-weight: 680;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #c3b9ff;
+  font-size: 12px;
+}
+h1,
+h2 {
+  font-family: var(--type);
+  line-height: 1.22;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+}
+h1 {
+  font-size: clamp(32px, 4.1vw, 46px);
+  margin: 10px 0 15px;
+}
+.intro p {
+  color: #dfdcf9;
+  font-size: 17px;
+  max-width: 65%;
+}
+mark {
+  color: var(--indigo);
+  background: #f7dda0;
+  border-radius: 7px;
+  padding: 0 0.09em;
+}
+a {
+  color: var(--purple);
+  text-underline-offset: 3px;
+}
+a:hover {
+  text-decoration: underline;
+}
+h2 {
+  font-size: clamp(26px, 3vw, 32px);
+}
+h3 {
+  font-size: 18px;
+  line-height: 1.4;
+  font-weight: 650;
+}
+section {
+  padding: 36px 0;
+}
+section + section {
+  border-top: 1px solid var(--line);
+}
+p {
+  margin-top: 11px;
+}
+.muted,
+details p {
+  color: #565574;
+  font-size: 15px;
+}
+button,
+select {
+  font: inherit;
+  font-weight: 620;
+  color: var(--indigo);
+  border: 1px solid #ccc8df;
+  border-radius: 9px;
+  padding: 9px 14px;
+  background: white;
+  cursor: pointer;
+  font-size: 14px;
+}
+label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 14px;
+}
+:focus-visible {
+  outline: 3px solid #0c899c;
+  outline-offset: 3px;
+}
+.steps {
+  padding: 0;
+  list-style: none;
+  counter-reset: steps;
+}
+.steps li {
+  position: relative;
+  margin-top: 28px;
+  padding: 24px clamp(18px, 3vw, 28px) 24px clamp(64px, 7vw, 80px);
+  counter-increment: steps;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: white;
+  box-shadow: 0 5px 18px #24214907;
+}
+.steps li::before {
+  content: counter(steps);
+  position: absolute;
+  left: 20px;
+  top: 20px;
+  display: grid;
+  place-content: center;
+  color: white;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  background: var(--purple);
+  font-weight: 700;
+}
+.line {
+  padding: 11px 12px 11px 18px;
+  margin: 16px 0 10px;
+  background: #f5f4fb;
+  border-radius: 11px;
+  gap: 12px;
+}
+.line.accent {
+  background: var(--light);
+  border: 1px solid #c4bae9;
+}
+.line button {
+  flex: none;
+  border: none;
+  background: var(--purple);
+  color: white;
+}
+.line button:hover {
+  background: #382a88;
+}
+code,
+kbd,
+dt {
+  font:
+    600 0.91em/1.6 ui-monospace,
+    "Noto Sans Mono",
+    monospace;
+  overflow-wrap: anywhere;
+}
+kbd {
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 0 4px;
+}
+details {
+  border-top: 1px solid var(--line);
+  padding: 14px 0;
+}
+li details {
+  border: 0;
+  padding-bottom: 0;
+}
+summary {
+  cursor: pointer;
+  font-weight: 640;
+  color: var(--purple);
+}
+.examples {
+  margin: 24px 0 34px;
+  gap: clamp(20px, 4vw, 42px);
+}
+.choices {
+  display: grid;
+  gap: 14px;
+}
+.choices button {
+  padding: 20px;
+  text-align: left;
+  font-size: 15px;
+  font-weight: 420;
+  line-height: 1.6;
+}
+.choices button strong {
+  display: block;
+  color: var(--purple);
+  font-size: 17px;
+  margin-bottom: 2px;
+}
+.choices button[aria-pressed="true"],
+.choices button:hover {
+  background: var(--light);
+  border-color: #a499db;
+}
+.choices button[aria-pressed="true"] {
+  box-shadow: inset 4px 0 var(--purple);
+}
+#toolbar {
+  width: min(44%, 396px);
+  height: auto;
+  border-radius: 15px;
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 36px #29234c1a;
+}
+.keys {
+  display: grid;
+  grid-template-columns: minmax(174px, auto) 1fr;
+  padding: 10px 0 20px;
+}
+dt,
+dd {
+  margin: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 10px 14px 10px 0;
+  font-size: 15px;
+}
+dt {
+  color: var(--purple);
+}
+dd {
+  padding-right: 0;
+}
+footer {
+  background: var(--light);
+  padding-block: 24px;
+  font-size: 14px;
+}
+@media (max-width: 800px) {
+  .intro .wrap {
+    background: none;
+  }
+  .intro p {
+    max-width: 100%;
+  }
+  .steps li {
+    padding: 20px;
+  }
+  .steps h3 {
+    padding-left: 44px;
+  }
+  .examples {
+    align-items: flex-start;
+  }
+}
+@media (max-width: 630px) {
+  header .wrap,
+  .heading,
+  .examples,
+  .line {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+  header .wrap {
+    align-items: center;
+  }
+  nav {
+    gap: 17px;
+  }
+  .intro .wrap {
+    padding-block: 26px;
+  }
+  .keys {
+    display: block;
+  }
+  dt {
+    border-bottom: 0;
+    padding-bottom: 1px;
+  }
+  dd {
+    padding-top: 0;
+  }
+  .steps h3 {
+    font-size: 17px;
+    min-height: 34px;
+  }
+  #toolbar {
+    align-self: center;
+    width: min(100%, 396px);
+  }
+  .choices button {
+    padding: 12px;
+  }
+  section {
+    padding: 26px 0;
+  }
+  .heading label {
+    justify-content: space-between;
+  }
+  .line code {
+    font-size: 13px;
+  }
+}
+@media (forced-colors: active) {
+  .choices button[aria-pressed="true"] {
+    outline: 2px solid Highlight;
+  }
+}

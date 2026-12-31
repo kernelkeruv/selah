@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Selah · open pages and a rising sound wave</title>
+  <rect width="64" height="64" rx="16" fill="#232348"/>
+  <path fill="#F7C974" d="M32 5c0 9 3 12 11 13-8 1-11 4-11 12-1-8-4-11-12-12C28 17 31 14 32 5Z"/>
+  <g fill="none" stroke-linecap="round" stroke-width="4.6">
+    <path d="M10 29c10 0 16 3 22 9 6-6 12-9 22-9v15c-9 0-15 3-22 9-7-6-13-9-22-9Z" stroke="#FCF7ED"/>
+    <path d="M17 37v1m7 1v2m8 3v3m8-8v2m7-4v1" stroke="#AE9CFF"/>
+  </g>
+</svg>

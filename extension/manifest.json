@@ -1,0 +1,72 @@
+{
+  "manifest_version": 3,
+  "name": "Selah",
+  "version": "1.0.0",
+  "description": "An open-source screen reader. Hear focus, navigate headings and links, follow highlighted text and listen to new AI replies.",
+  "minimum_chrome_version": "128",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAlZ+qnvyL44jgrw2+oAqjQSv+T+hsMxEovgu7d+7ucicDysz1fZROydrBlqhfm/PP3kfiaIcKiNNsgvYQjpmOwdnrW30GedqEolnw+aapVjxoEYPRzSAKuhfSYds95Kuyg5TU06likMmj8rDZBLbhSeIZExjJ5I+CUAn3XZ25oq0b69oEU+qlPWZhS5H6R5CkFHOFF/HHBeLIzGkJfkz50Uhl18EwltsKRytOmTnLm3R3iMd08ElYKU9bTiD+ZHIHJ6dHpQJ6I3kygpn1Kk1pnR/7Jh574LN68iLuMoTcvvqUaOiBwzwJLcP15fuN8HrRvRqEYWOhIzoLFtbkbY3tJwIDAQAB",
+  "icons": {
+    "16": "media/selah16.png",
+    "32": "media/selah32.png",
+    "48": "media/selah48.png",
+    "128": "media/selah128.png"
+  },
+  "action": {
+    "default_title": "Selah",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "media/selah16.png",
+      "32": "media/selah32.png",
+      "48": "media/selah48.png",
+      "128": "media/selah128.png"
+    }
+  },
+  "options_page": "studio.html",
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": ["activeTab", "scripting", "storage", "contextMenus", "nativeMessaging", "offscreen"],
+  "optional_host_permissions": ["https://*/*", "http://*/*", "file:///*"],
+  "commands": {
+    "read": {
+      "suggested_key": {
+        "default": "Alt+Shift+V"
+      },
+      "description": "Read selection or page"
+    },
+    "pause": {
+      "suggested_key": {
+        "default": "Alt+Shift+S"
+      },
+      "description": "Pause or resume reading"
+    },
+    "stop": {
+      "suggested_key": {
+        "default": "Alt+Shift+Q"
+      },
+      "description": "Stop reading"
+    },
+    "reply": {
+      "description": "Read latest assistant reply"
+    },
+    "focus": {
+      "suggested_key": {
+        "default": "Alt+Shift+F"
+      },
+      "description": "Announce the current control or landmark"
+    },
+    "toggle-player": {
+      "description": "Hide or show the floating player"
+    },
+    "back-block": {
+      "description": "Previous paragraph"
+    },
+    "next-block": {
+      "description": "Next paragraph"
+    }
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'; connect-src 'none'; img-src 'self' data:; media-src 'self' blob:; frame-src 'none'; form-action 'none';"
+  }
+}

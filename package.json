@@ -1,0 +1,17 @@
+{
+  "name": "selah-reader",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local screen reader for Chromium and the Linux terminal",
+  "scripts": {
+    "test": "bash tests/run.sh",
+    "test:browser": "node tests/chrome.cjs",
+    "test:train": "bash tests/run.sh --train",
+    "package": "python3 scripts/package.py"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  },
+  "license": "GPL-3.0-only"
+}

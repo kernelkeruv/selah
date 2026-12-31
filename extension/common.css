@@ -1,0 +1,357 @@
+:root {
+  color-scheme: light;
+  --paper: #faf9fe;
+  --surface: #ffffff;
+  --ink: #23233e;
+  --soft: #595975;
+  --line: #e4e0ef;
+  --pine: #232348;
+  --teal: #5140a6;
+  --deep: #39258c;
+  --mint: #eeebfd;
+  --gold: #8e5920;
+  --honey: #f7dda0;
+  --danger: #993a30;
+  --serif: "Noto Serif", Georgia, "DejaVu Serif", serif;
+  font:
+    14px/1.5 Inter,
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body,
+p,
+h1,
+h2,
+h3,
+ul {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+button,
+select,
+textarea,
+input,
+output {
+  color: inherit;
+  font: inherit;
+}
+button,
+select,
+input[type="checkbox"],
+input[type="range"],
+input[type="color"],
+summary {
+  cursor: pointer;
+}
+button,
+.button {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  border: 0;
+  padding: 0;
+  background: none;
+  line-height: 1.3;
+  color: var(--teal);
+  font-weight: 600;
+  text-decoration: none;
+}
+button,
+input,
+select,
+.button {
+  transition:
+    background-color 0.15s,
+    color 0.15s,
+    border-color 0.15s;
+}
+button:disabled,
+input:disabled,
+select:disabled,
+.disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+button:focus-visible,
+input:focus-visible,
+summary:focus-visible,
+a:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+.pickColour:focus-within {
+  outline: 3px solid #4096a5;
+  outline-offset: 3px;
+}
+button:hover:not(:disabled) {
+  color: var(--deep);
+}
+a {
+  color: var(--teal);
+  text-underline-offset: 3px;
+}
+.glyph {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  vertical-align: middle;
+}
+.solid,
+.outline,
+.goldBtn {
+  padding: 10px 16px;
+  min-height: 41px;
+}
+.solid {
+  color: #fffef7;
+  background: var(--teal);
+  box-shadow: 0 2px 3px #103e331a;
+}
+.solid:hover:not(:disabled) {
+  background: var(--deep);
+  color: #fff;
+}
+.goldBtn {
+  background: var(--honey);
+  color: var(--pine);
+}
+.goldBtn:hover:not(:disabled) {
+  background: #ffebbc;
+  color: #102d2c;
+}
+.outline {
+  color: var(--teal);
+  border: 1px solid #d1cfea;
+  background: var(--surface);
+}
+.outline:hover:not(:disabled),
+.square:hover:not(:disabled) {
+  background: var(--mint);
+  color: var(--deep);
+}
+.square {
+  height: 36px;
+  width: 36px;
+}
+.mast {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  isolation: isolate;
+  background: var(--pine);
+  overflow: hidden;
+  color: #fffaf0;
+  position: relative;
+}
+.mast:after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 auto;
+  background: url(media/sky.svg) right 49% / cover no-repeat;
+  mask-image: linear-gradient(90deg, transparent, #000 56%);
+}
+.mast > img,
+.identity img {
+  border-radius: 12px;
+  border: 1px solid #dfc59186;
+}
+.brand h1,
+.brand .name {
+  font: 600 26px/1.12 var(--serif);
+  letter-spacing: -0.65px;
+  color: #fffaf0;
+}
+.brand em {
+  color: #f5d494;
+  font-weight: 500;
+}
+.brand span,
+.eyebrow {
+  display: block;
+  text-transform: uppercase;
+  font:
+    700 10px/1.3 Inter,
+    system-ui,
+    sans-serif;
+  letter-spacing: 1.55px;
+  color: var(--gold);
+}
+.brand span {
+  color: #accbc1;
+  margin-top: 5px;
+  font-size: 9px;
+  letter-spacing: 1.8px;
+}
+.row,
+.row > span,
+.row > label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.row {
+  justify-content: space-between;
+}
+.row .glyph {
+  color: var(--teal);
+}
+label.row:has(input:not(:disabled)) {
+  cursor: pointer;
+}
+.switch {
+  appearance: none;
+  flex: none;
+  display: inline-block;
+  position: relative;
+  margin: 0;
+  min-width: 35px;
+  width: 35px;
+  height: 21px;
+  border-radius: 20px;
+  background: #c7d1ca;
+  border: 1px solid transparent;
+  vertical-align: middle;
+}
+.switch:before {
+  content: "";
+  width: 15px;
+  height: 15px;
+  background: #fff;
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px #0f372e38;
+  transition: transform 0.15s;
+}
+.switch:checked {
+  background: var(--teal);
+}
+.switch:checked:before {
+  transform: translateX(14px);
+}
+input[type="range"] {
+  margin: 0;
+  max-width: 100%;
+  min-width: 0;
+  accent-color: var(--teal);
+  height: 20px;
+}
+input[type="checkbox"]:not(.switch) {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--teal);
+  flex: none;
+}
+.palette {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.palette button,
+.pickColour {
+  border-radius: 50%;
+  width: 21px;
+  height: 21px;
+  border: 1px solid #17312e21;
+  position: relative;
+}
+.palette button[aria-pressed="true"],
+.pickColour.on {
+  outline: 1.6px solid var(--teal);
+  outline-offset: 2px;
+}
+.palette button[aria-pressed="true"] .glyph {
+  opacity: 1;
+}
+.palette .glyph {
+  opacity: 0;
+  width: 14px;
+  height: 14px;
+  stroke-width: 2.5;
+}
+.pickColour {
+  display: block;
+  background: conic-gradient(#f89b92, #ffdb7f, #81c793, #69c6ed, #b69ef1, #f89b92);
+  cursor: pointer;
+}
+.pickColour:before {
+  content: "";
+  background: var(--surface);
+  border-radius: 100%;
+  position: absolute;
+  inset: 4px;
+}
+.pickColour input {
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  position: absolute;
+  inset: 0;
+}
+#sample {
+  display: inline-block;
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: var(--honey);
+}
+.bar {
+  height: 4px;
+  border-radius: 8px;
+  background: var(--line);
+  overflow: hidden;
+}
+.bar span {
+  display: block;
+  height: 100%;
+  background: var(--teal);
+  border-radius: 8px;
+  transition: width 0.25s;
+}
+kbd {
+  font: 500 11px/1 system-ui;
+  border: 1px solid #cdd7ca;
+  border-radius: 4px;
+  padding: 2px 4px;
+  background: var(--surface);
+}
+#note,
+.notice {
+  background: #fff0d3;
+  color: #754821;
+  border-radius: 9px;
+  padding: 8px 11px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  :before,
+  :after {
+    transition: none !important;
+  }
+}
