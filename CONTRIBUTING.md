@@ -14,7 +14,7 @@ npx playwright install chromium
 npm test
 ```
 
-Set `CHROME_FOR_TESTING` to the executable path for a different Chrome for Testing build. Set `XVFB` if Xvfb is outside PATH. The permission tests start a private display and check the X server’s process identity. They never press keys on the user’s desktop.
+Set `CHROME_FOR_TESTING` to the executable path for a different Chrome for Testing build. On Linux, run `CHROME_FOR_TESTING="$(command -v brave-browser)" node tests/layout.cjs` to check the installed Brave build with a temporary profile and home directory. Set `XVFB` if Xvfb is outside PATH. The permission tests start a private display and check the X server’s process identity. They never press keys on the user’s desktop.
 
 | Command | Coverage |
 | --- | --- |

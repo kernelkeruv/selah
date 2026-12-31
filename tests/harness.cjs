@@ -53,8 +53,14 @@ async function launch({ companion = true, headless = true, bare = false } = {}) 
     XDG_CACHE_HOME: path.join(home, ".cache"),
     XDG_DATA_HOME: path.join(home, ".local/share")
   };
-  if (companion)
-    execFileSync("python3", [path.join(project, "scripts/install.py"), "--test-profile", launchDir], { env });
+  if (companion) {
+    // Brave looks up user registrations under XDG_CONFIG_HOME even when a
+    // custom --user-data-dir is provided. Both paths are inside this fixture.
+    const registration = /brave/i.test(path.basename(executablePath))
+      ? ["--browser", "BraveSoftware/Brave-Browser"]
+      : ["--test-profile", launchDir];
+    execFileSync("python3", [path.join(project, "scripts/install.py"), ...registration], { env });
+  }
   const errors = [];
   const context = await chromium.launchPersistentContext(launchDir, {
     executablePath,
