@@ -21,6 +21,10 @@ for file in extension/*.js extension/reader/*.js docs/*.js tests/*.cjs; do node 
 python3 -EsBu tests/desktop.py
 node tests/guide.cjs
 node tests/chrome.cjs
+# Reproduce Load unpacked on the parent folder as well as the extension itself.
+if [[ -z "${SELAH_EXTENSION_DIRECTORY:-}" ]]; then
+    SELAH_EXTENSION_DIRECTORY="$PWD" node tests/chrome.cjs
+fi
 node tests/layout.cjs
 node tests/formatting.cjs
 node tests/ranges.cjs

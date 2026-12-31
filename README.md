@@ -27,10 +27,12 @@ Use Python 3.11 or newer at `/usr/bin/python3`, `libespeak-ng.so.1` and `libmpv.
 ### Load in Chrome, Brave or Chromium
 
 1. Open `chrome://extensions` or `brave://extensions`. Enable **Developer mode** and choose **Load unpacked**.
-2. Select the **extension** folder. Run `selah --extension` to print its exact path. With the commands above, it is `~/dev/selah/extension`.
+2. Select the **extension** folder. Run `selah --extension` to print its exact path. With the commands above, it is `~/dev/selah/extension`. Starting with 1.0.1, you can also select the project folder `~/dev/selah`. Both load the same reader. Choose one.
 3. Pin the Selah book icon. Open a normal website, select a few words and click **Read selection**. Try **Read page** with no selection.
 
 Selah uses Manifest V3 and requires Chromium 128 or newer. The installer detects existing Linux Chrome, Brave and Chromium config directories. If you installed your browser later, run the installer again. To choose a single browser, add `--browser google-chrome`, `--browser BraveSoftware/Brave-Browser` or `--browser chromium`. Use the same command with `--check` to verify the local files and registration.
+
+**If you see “Manifest file is missing or unreadable”**, extract the ZIP first. Select the folder that directly contains `manifest.json`. With older releases, open the `extension` subfolder. In the Linux folder picker, press `Ctrl+L`, paste the absolute path from `selah --extension`, and press Enter.
 
 **Browser only** — Extract the smaller extension ZIP and select the folder containing `manifest.json`. It uses available on-device browser voices if the Linux companion is absent. Some browsers have no local voices. Device timing may be approximate. Personal training needs the Linux companion.
 

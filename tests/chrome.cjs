@@ -185,8 +185,11 @@ async function run() {
     await until(async () => !(await current()), "navigation stops playback");
     await sleep(1000);
     assert.equal(await highlighted(tab), "");
-    const local = await context.newPage();
-    await local.goto(app + "/studio.html");
+    const controls = await openPopup();
+    const opening = context.waitForEvent("page", { timeout: 7500 });
+    await controls.click("#studio");
+    const local = await opening;
+    await local.waitForURL(app + "/studio.html", { timeout: 7500 });
     await local.waitForSelector('body[data-ready="true"]');
     const config = await send(local, "config");
     assert.equal(config.prefs.colour, "#98e2bf");

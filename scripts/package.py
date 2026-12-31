@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Build deterministic archives from the public source set. Never traverse user profiles."""
 
+import argparse
+import copy
 import hashlib
 import json
 import os
@@ -16,7 +18,7 @@ MANIFEST = json.loads((ROOT / "extension/manifest.json").read_text())
 VERSION = MANIFEST["version"]
 # Add new files here only when they belong to the published source distribution.
 PUBLIC = {
-    "": ".gitignore .prettierrc.json CONTRIBUTING.md LICENSE NOTICE.md README.md START-HERE.html package.json package-lock.json ruff.toml selah",
+    "": ".gitignore .prettierrc.json CONTRIBUTING.md LICENSE NOTICE.md README.md START-HERE.html manifest.json package.json package-lock.json ruff.toml selah",
     "cli": "audio.py backend.py documents.py main.py screen.py studio.py terminal.py",
     "engine": "host.py profiles.py pronunciation.py prosody.py runtime.py speech.py speech_level.py start.py system_voice.py train.py worker.py",
     "extension": "audio.js background.js common.css lines.js manifest.json microphone.js player.html player.js popup.css popup.html popup.js settings.js setup.js studio.css studio.html studio.js ui.js voice.js",
@@ -39,7 +41,29 @@ SENSITIVE = re.compile(
 )
 
 
+def project_manifest():
+    """Point the project entry point at the same code, permissions and public key."""
+    manifest = copy.deepcopy(MANIFEST)
+    action = manifest["action"]
+    for group in (manifest["icons"], action["default_icon"]):
+        for size, name in group.items():
+            group[size] = "extension/" + name
+    action["default_popup"] = "extension/" + action["default_popup"]
+    manifest["options_page"] = "extension/" + manifest["options_page"]
+    manifest["background"]["service_worker"] = "extension/" + manifest["background"]["service_worker"]
+    return manifest
+
+
+def manifest_matches():
+    try:
+        return json.loads((ROOT / "manifest.json").read_text()) == project_manifest()
+    except (FileNotFoundError, json.JSONDecodeError):
+        return False
+
+
 def sources():
+    if not manifest_matches():
+        raise ValueError("Run python3 scripts/package.py --sync-manifest before packaging.")
     if not re.fullmatch(r"\d+\.\d+\.\d+", VERSION):
         raise ValueError("Unexpected version")
     for name in ("package.json", "package-lock.json"):
@@ -90,6 +114,23 @@ def archive(target, members):
 
 def main():
     os.umask(0o077)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--sync-manifest",
+        action="store_true",
+        help="Regenerate the project entry point from extension/manifest.json.",
+    )
+    if parser.parse_args().sync_manifest:
+        target = ROOT / "manifest.json"
+        if target.is_symlink():
+            raise ValueError("Expected a project manifest file")
+        if not manifest_matches():
+            with tempfile.NamedTemporaryFile(
+                mode="w", encoding="utf8", dir=ROOT, delete=False
+            ) as pending:
+                pending.write(json.dumps(project_manifest(), ensure_ascii=False, indent=2) + "\n")
+            os.replace(pending.name, target)
+        return
     files = sources()
     extension = {
         k.removeprefix("extension/"): v

@@ -16,7 +16,7 @@ from audio import Speaker
 from backend import PROJECT, Problem, Voice, title
 from terminal import ACCENT, GOLD, PALETTE, RESET, SOFT, interactive, listen, safe
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 SAMPLE = "With every pause, we make a little room to listen. Follow the colour as it moves from one word to the next."
 
 

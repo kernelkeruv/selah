@@ -129,7 +129,7 @@ async function check() {
       const bc = await browser.context.browser().newBrowserCDPSession();
       const { targetInfos } = await bc.send("Target.getTargets", { filter: [{ type: "tab" }] });
       const target = targetInfos.find((t) => t.url === reader.url());
-      await bc.send("Extensions.triggerAction", { id: app.split("//")[1], targetId: target.targetId });
+      await bc.send("Extensions.triggerAction", { id: new URL(app).hostname, targetId: target.targetId });
       await until(
         async () => (await browser.targets()).some((t) => t.url === app + "/popup.html"),
         "new tab popup"

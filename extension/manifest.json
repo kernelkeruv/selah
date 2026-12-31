@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Selah",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "An open-source screen reader. Hear focus, navigate headings and links, follow highlighted text and listen to new AI replies.",
   "minimum_chrome_version": "128",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAlZ+qnvyL44jgrw2+oAqjQSv+T+hsMxEovgu7d+7ucicDysz1fZROydrBlqhfm/PP3kfiaIcKiNNsgvYQjpmOwdnrW30GedqEolnw+aapVjxoEYPRzSAKuhfSYds95Kuyg5TU06likMmj8rDZBLbhSeIZExjJ5I+CUAn3XZ25oq0b69oEU+qlPWZhS5H6R5CkFHOFF/HHBeLIzGkJfkz50Uhl18EwltsKRytOmTnLm3R3iMd08ElYKU9bTiD+ZHIHJ6dHpQJ6I3kygpn1Kk1pnR/7Jh574LN68iLuMoTcvvqUaOiBwzwJLcP15fuN8HrRvRqEYWOhIzoLFtbkbY3tJwIDAQAB",

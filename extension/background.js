@@ -12,9 +12,9 @@ const MENU = [
   ["pause", "Pause or resume", ["page", "selection"]],
   ["stop", "Stop reading", ["page", "selection"]]
 ];
-const STUDIO = chrome.runtime.getURL("studio.html");
-const POPUP = chrome.runtime.getURL("popup.html");
-const PLAYER = chrome.runtime.getURL("player.html");
+const STUDIO = new URL("studio.html", import.meta.url).href;
+const POPUP = new URL("popup.html", import.meta.url).href;
+const PLAYER = new URL("player.html", import.meta.url).href;
 const registration = "selah-sites";
 let session = null;
 let recordingPort = null;

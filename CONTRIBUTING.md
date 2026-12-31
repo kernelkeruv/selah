@@ -42,4 +42,6 @@ npx prettier@3.7.4 --check 'extension/**/*.{js,css,html,json}' 'tests/*.cjs' 'do
 - `engine/` contains speech, timing, per-profile storage and optional training. `cli/` handles documents, pipes, AT-SPI, the player and recording.
 - `scripts/install.py` writes user-local files. `scripts/package.py` uses an explicit file list. Update it when adding source files.
 
+The canonical manifest is `extension/manifest.json`. When changing it, run `python3 scripts/package.py --sync-manifest` to regenerate the project-level manifest. Packaging checks that both have the same extension ID and permissions. The default browser suite tests **Load unpacked** at both folder levels.
+
 Keep permission requests tied to user actions. Render untrusted content as text, exclude drafts from speech, preserve browser focus and support keyboard controls. Check the small player at high text sizes and test the system voice before proposing changes. Contributions are distributed under the [project license](LICENSE).

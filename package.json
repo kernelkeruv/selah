@@ -1,6 +1,6 @@
 {
   "name": "selah-reader",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "description": "Local screen reader for Chromium and the Linux terminal",

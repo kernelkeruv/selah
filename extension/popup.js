@@ -14,7 +14,7 @@ function error(err) {
   note(err.message);
 }
 function studio(anchor) {
-  chrome.tabs.create({ url: chrome.runtime.getURL("studio.html") + anchor });
+  chrome.tabs.create({ url: new URL("studio.html", import.meta.url).href + anchor });
   window.close();
 }
 $("studio").onclick = () => studio("");

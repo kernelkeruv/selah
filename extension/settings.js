@@ -34,6 +34,8 @@ export const COLOURS = {
 export const ACTIONS = ["screen", "click", "pages", "replies"];
 export const ALL = "*";
 export const ALL_PATTERNS = ["https://*/*", "http://*/*"];
+// Both the project and extension/ are valid unpacked roots. The scripting
+// API takes paths relative to the selected manifest, unlike module imports.
 export const SCRIPTS = [
   "reader/text.js",
   "reader/outline.js",
@@ -42,7 +44,7 @@ export const SCRIPTS = [
   "reader/dock.js",
   "reader/screen.js",
   "reader/read.js"
-];
+].map((file) => new URL(file, import.meta.url).pathname.slice(1));
 
 export function siteOf(address) {
   try {

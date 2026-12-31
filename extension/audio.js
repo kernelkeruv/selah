@@ -53,7 +53,7 @@ export async function record(onBlock, onEnd) {
   }
   try {
     context = new AudioContext();
-    await context.audioWorklet.addModule(chrome.runtime.getURL("microphone.js"));
+    await context.audioWorklet.addModule(new URL("microphone.js", import.meta.url).href);
     if (document.hidden) throw Error("Return to Selah before starting a take.");
     stream = await navigator.mediaDevices.getUserMedia({
       video: false,

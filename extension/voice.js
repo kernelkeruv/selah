@@ -68,7 +68,7 @@ export async function native(fields) {
   });
 }
 
-const playerURL = chrome.runtime.getURL("player.html");
+const playerURL = new URL("player.html", import.meta.url).href;
 async function ensurePlayer() {
   if (offscreenPromise) return offscreenPromise;
   if (!(await chrome.offscreen.hasDocument())) {
